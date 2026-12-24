@@ -36,7 +36,7 @@ if __name__ == "__main__":
         chat,
         examples=EXAMPLES,
         cache_examples=False,
-        title="Digital Twin",
-        description="Talk to my AI twin about my career",
+        title="Digital Twin | Kavit Desai",
+        description="Talk to my AI twin about my career and professional experiences. It can only answer questions about my work history, skills, and projects.",
         chatbot=gr.Chatbot(show_label=False),
     ).launch(css=CSS, js=JS, theme=gr.themes.Base())
