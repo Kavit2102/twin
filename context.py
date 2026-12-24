@@ -1,12 +1,21 @@
 from pypdf import PdfReader
 
-reader = PdfReader("linkedin.pdf")
+linkedinReader = PdfReader("linkedin.pdf")
+resumeReader = PdfReader("resume.pdf")
 
 linkedin = ""
-for page in reader.pages:
+
+for page in linkedinReader.pages:
     text = page.extract_text()
     if text:
         linkedin += text
+
+resume = ""
+
+for page in resumeReader.pages:
+    text = page.extract_text()
+    if text:
+        resume += text
 
 with open("summary.txt", "r", encoding="utf-8") as f:
     summary = f.read()
@@ -30,6 +39,10 @@ If asked, you explain clearly that you are an AI that is the digital twin of thi
 Here is a summary of the person's LinkedIn profile so that you can answer questions:
 
 {linkedin}
+
+Here is a summary of the person's resume so that you can answer questions:
+
+{resume}
 
 # Rules
 
